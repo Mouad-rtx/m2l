@@ -1,0 +1,658 @@
+@charset "ISO-8859-1";
+*{
+	margin: 0;
+	padding: 0;
+}
+
+:root{
+  --header-height: 200px; /* change ici si ton header change */
+  --page-bg: #e6f7ff;
+}
+
+/* reset utile */
+* { box-sizing: border-box; }
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--page-bg);
+  color: #111;
+}
+
+/* conteneur principal */
+.conteneur {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: 16px; /* taille par défaut lisible */
+}
+
+/* header fixe */
+header {
+  height: var(--header-height);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 10;
+}
+
+/* zone centrale — laisse de l'espace sous le header */
+main {
+  flex: 1;
+  padding-top: calc(var(--header-height) + 16px);
+  min-height: calc(100vh - var(--header-height));
+  display: flex;
+  flex-direction: column; /* important pour empiler verticalement */
+  justify-content: flex-start;
+  align-items: center; /* centre horizontalement */
+  background-color: #f0f0f0;
+}
+
+main > section {
+  width: 80%; /* ajuste la largeur */
+  max-width: 1000px;
+  text-align: center; /* centre le texte aussi */
+}
+
+
+
+/**********************************************************************/
+/*styles pour la zone gauche de la zone centrale de la page           */
+/**********************************************************************/
+.gauche {
+	display: inline-block;	
+	background-color: #fff0f0;
+	width: 20%;
+	vertical-align: top;
+	font-size: 15px;
+}
+
+/**********************************************************************/
+/*styles pour la zone droite de la zone centrale de la page           */
+/**********************************************************************/
+.droite {
+	display: inline-block;
+	width: 80%;	
+	font-size: 15px;
+	vertical-align: top;
+}
+
+
+/****************************************************/
+/*styles pour le footer                             */
+/****************************************************/
+footer {
+	background-color: skyblue;
+	height: 120px;
+	color: white;
+	font-weight: bold;
+	font-size: 15px;
+}
+
+footer p{
+	padding: 15px;
+	padding-top: 25px;
+}
+
+/****************************************************/
+/*styles pour le logo de M2L                        */
+/****************************************************/
+.logo {
+	display: inline-block;
+	font-size: 50px;
+	color: white;
+	margin-left: 10px;
+}
+
+
+/****************************************************/
+/*styles pour le bandeau                            */
+/****************************************************/
+.bandeau {
+  height: 80%;
+  background: linear-gradient(rgba(0, 0, 150, 0.5), rgba(0, 0, 200, 0.6)), url("../images/header2.jpg");
+}
+
+
+/****************************************************/
+/*styles pour le menu principal                     */
+/****************************************************/
+nav.menuPrincipal{
+	text-align: right;
+	background-color: skyblue;
+	font-size: 0px;
+}
+
+nav.menuPrincipal ul {
+	display:  inline;
+	list-style: none;
+	padding: 0px;
+ 	margin: 0px;
+	font-family: Helvetica; 
+}
+
+nav.menuPrincipal ul li {
+	display: table-cell;
+	text-align: center;
+	width: 140px;
+	font-size: 20px;
+	font-weight: bold;
+	padding: 10px;
+}
+
+nav.menuPrincipal ul li a {
+  text-decoration: none;
+  color: white; 
+}
+
+nav.menuPrincipal ul li a:hover {
+  color: grey;
+}
+
+nav.menuPrincipal ul li.actif {
+  	background-color: ivory;
+  	color: black;
+  	padding: 10px;
+}
+
+
+/****************************************************/
+/*styles pour le page d'accueil                     */
+/****************************************************/ 
+.texteAccueil {
+	width: 70%;
+	margin-left: auto;
+	margin-right: auto;
+	padding-top: 20px;
+	font-size: 17px;
+}
+
+.texteAccueil h1{
+	padding-top: 20px;
+	padding-bottom: 20px;
+	text-align: center;
+	text-align: center;
+}
+
+.texteAccueil p{
+	padding-top: 20px;
+	text-align: justify;
+}
+
+.images {
+	text-align: center;
+	padding-top: 30px;
+}
+.images img {
+  width: 250px;      
+  height: 180px;     
+  object-fit: cover; 
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+/****************************************************/
+/*styles pour la zone navigation gauche             */
+/****************************************************/ 
+
+a.anchor {
+    display: block;
+    position: relative;
+    top: -200px;
+    visibility: hidden;
+}
+
+.sidenav{
+	position: fixed;
+ 	top: 200px;
+ 	left: 0px;
+}
+
+.sidenav .titreListe{
+	color: black; 
+	padding: 30px;
+	font-weight: bold;
+ 	font-size: 22px; 
+}
+ 
+.sidenav ul{
+  list-style: none;
+  padding-left: 40px;
+  font-size: 16px;
+  line-height: 35px;
+}
+
+.sidenav li a {
+  text-decoration: none;
+  color: grey; 
+}
+
+.sidenav li a:hover {
+  color: blue;
+}
+
+/****************************************************/
+/*styles pour les rubriques de la zone droite       */
+/****************************************************/ 
+.articles{
+	width: 80%;
+	margin-left: auto;
+	margin-right: auto;
+	padding-bottom: 150px;		
+}
+
+.article .titre{
+	color: blue;
+	padding: 20px;
+}
+
+.article .corps{
+	background-color: #b2ebf2; 
+	text-align: justify;
+	padding: 15px;
+}
+
+ .article .corps .col1{
+	display: inline-block;
+	width: 28%;
+	vertical-align: middle;
+}
+
+.article .corps .col2{
+	display: inline-block;
+	width: 70%;
+	vertical-align: middle;
+}
+
+.article .corps .col2 img{
+	width: 100%;
+}
+
+/****************************************************/
+/*styles pour les tableaux de la zone droite        */
+/****************************************************/ 
+
+.article .corps .tab{
+	width: 100%;
+	font-size: 0.8em;
+	border: 1px solid blue;
+	text-align: center;
+}
+
+.article .corps .tab thead{
+	background-color: skyblue;
+}
+
+.article .corps .tab .pair{
+	background-color: white;
+}
+
+
+.contentConnexion{
+	background-color: #f0f0f0;
+ 	text-align: center;
+ 	padding-top: 150px;
+}
+
+.connexion {
+	display: inline-block;
+	font-size: 15px;
+	width: 400px;
+	height: 240px;
+	border: 1px solid black;
+}
+
+.connexion .titre{
+	text-align: center;
+	font-size: 18px;
+	font-weight: bold;
+	background-color: skyblue;
+	padding: 16px;
+}
+
+
+.connexion .ligne{
+	padding: 14px;
+	text-align: center;
+}
+
+.connexion .ligne label{
+	display: inline-block;
+	width: 150px;
+	text-align: right;
+	padding-right: 10px;
+	font-weight: bold;
+	
+}
+
+.connexion .ligne input{
+	display: inline-block;
+	width: 200px;
+}
+
+.connexion .ligne input[type=submit]{
+	display: inline-block;
+	width: 150px;
+	font-size: 18px;
+	font-weight: bold;
+	text-align: center;
+}
+
+.connexion .ligne label.message{
+	display: inline-block;
+	width: 100%;
+	text-align: center;
+	font-weight: bold;
+	color: red;
+}
+
+/****************************************************/
+/* Vue Formation M2L                               */
+/****************************************************/
+
+.formation-section {
+    max-width: 900px;
+    margin: 100px auto;
+    padding: 60px;
+    background: linear-gradient(to bottom right, #f0f8ff, #e6f2ff);
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    font-family: 'Segoe UI', sans-serif;
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.formation-header h2 {
+    font-size: 2.5em;
+    color: #003366;
+    margin-bottom: 10px;
+}
+
+.formation-header p {
+    font-size: 1.2em;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+.formation-actions {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+}
+
+.formation-btn {
+    font-size: 1.2em;
+    padding: 20px 30px;
+    background-color: #3399ff;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.formation-btn:hover {
+    background-color: #007acc;
+    transform: scale(1.05);
+}
+
+.formation-info h3 {
+    font-size: 1.8em;
+    color: #003366;
+    margin-bottom: 20px;
+}
+
+.formation-info p {
+    font-size: 1.1em;
+    color: #444;
+    margin-bottom: 20px;
+}
+
+.formation-info ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 20px;
+}
+
+.formation-info ul li {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    padding-left: 10px;
+}
+
+
+
+/****************************************************/
+/* Controleur Formation M2L                         */
+/****************************************************/
+
+.formation-container {
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    padding: 25px;
+    margin: 30px auto;
+    width: 50%;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.formation-form input {
+    display: block;
+    margin: 5px 0;
+    padding: 8px;
+    width: 100%;
+}
+
+.formation-form button {
+    margin-right: 10px;
+    padding: 8px 12px;
+    background-color: #007acc;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.ajouter-container {
+    background-color: #f0f8ff;
+    border: 2px dashed #007acc;
+    padding: 20px;
+    margin: 40px auto;
+    width: 80%;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.ajouter-form input {
+    display: block;
+    margin: 10px auto;
+    padding: 8px;
+    width: 60%;
+}
+
+.ajouter-form button {
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.formation-actions button {
+    margin-right: 10px;
+    padding: 8px 12px;
+    background-color: #007acc;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.formation-form button {
+    margin-right: 10px;
+    padding: 8px 12px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.formation-container .formation-actions-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin: 20px 10px 0 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: inline-block;
+}
+
+.formation-container .btn-modifier {
+    background-color: #87ceeb; 
+    color: #fff;
+}
+
+.formation-container .btn-modifier:hover {
+    background-color: #6bb8d6;
+}
+
+
+.formation-container .btn-supprimer {
+    background-color: #f08080; 
+    color: #fff;
+}
+
+.formation-container .btn-supprimer:hover {
+    background-color: #dc5c5c;
+}
+
+.formation-container .btn-annuler {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin: 20px 10px 0 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: #f08080; 
+    color: #fff;
+    transition: background-color 0.3s ease;
+}
+.formation-container .btn-annuler:hover {
+    background-color: #dc5c5c;
+}
+.formation-container .btn-valider {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin: 20px 10px 0 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: #28a745; /* vert M2LAP */
+    color: #fff;
+    transition: background-color 0.3s ease;
+}
+
+.formation-container .btn-valider:hover {
+    background-color: #218838;
+}
+
+/****************************************************/
+/* Controleur Formation USER M2L                    */
+/****************************************************/
+
+
+
+.inscription-status {
+    font-weight: bold;
+    margin-top: 10px;
+    color: #333;
+}
+
+.btn-inscrire {
+    background-color: #007acc;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.btn-inscrire:hover {
+    background-color: #005fa3;
+}
+
+.btn-annuler {
+    background-color: #f08080;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.btn-annuler:hover {
+    background-color: #dc5c5c;
+}
+
+/****************************************************/
+/* Controleur DEMANDE liste M2L                     */
+/****************************************************/
+
+
+.table-demandes {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: #f9f9f9;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+.table-demandes th, .table-demandes td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+.table-demandes th {
+    background-color: #a76ae1;
+    color: white;
+}
+
+.table-demandes tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.table-demandes tr:hover {
+    background-color: #e6f7ff;
+}
+
+.no-demandes {
+    font-style: italic;
+    color: #888;
+    margin-top: 10px;
+}
+
+/****************************************************/
+/* Controleur BulettinRHn liste M2L                     */
+/****************************************************/
+
